@@ -74,6 +74,14 @@ In the main session, manage the list with `python3 tools/emailtasks.py
 list [--status todo|doing|done|wontdo|all]`, `show ID`, `status ID <value>`,
 `note ID "text"`. Database: `data/emailtasks.db` (SQLite).
 
+Dashboard: after any task change (new email, status, note), refresh the pinned
+widget: run `python3 tools/emailtasks_widget.py` and pass its full output as
+`widget_code` to `show_widget(name="email-tasks", pin=true, size="lg",
+kind="html", capabilities={tools:["prompt"]}, title="Email tasks")`. If
+`show_widget` is unavailable in that turn (e.g. an email turn), the main session
+refreshes it on its next task interaction. Widget buttons send prompts like
+"Email task #N: set status to done"; treat them as the human's request.
+
 ## Memory hygiene
 
 Use supplied startup context before rereading files. Read existing notes before
