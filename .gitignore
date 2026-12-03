@@ -1,0 +1,4 @@
+data/
+*.db
+.openclaw/
+__pycache__/
