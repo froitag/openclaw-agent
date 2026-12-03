@@ -2,3 +2,5 @@ data/
 *.db
 .openclaw/
 __pycache__/
+.openclaw-cli-images/
+media/
