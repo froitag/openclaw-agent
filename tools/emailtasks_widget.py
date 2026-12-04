@@ -53,6 +53,7 @@ TEMPLATE = r"""<div id="et">
  var label={todo:'To do',doing:'Doing',done:'Done',wontdo:"Won't do"};
  function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
  function ask(text){if(window.openclaw&&openclaw.prompt&&openclaw.prompt.send)openclaw.prompt.send(text);}
+ function sent(box,b){box.querySelectorAll('button,input').forEach(function(x){x.disabled=true;});b.textContent='Sent ✓ — updating…';}
  function render(){
   var list=root.querySelector('.list');list.textContent='';
   var rows=data.filter(function(t){return filter==='all'||(filter==='open'?(t.status==='todo'||t.status==='doing'):t.status===filter);});
@@ -75,12 +76,12 @@ TEMPLATE = r"""<div id="et">
    [['doing','Start'],['done','Done'],['wontdo',"Won't do"],['todo','Reopen']].forEach(function(a){
     if(a[0]===t.status)return;
     var b=el('button',a[0]==='done'?'primary':null,a[1]);
-    b.onclick=function(){ask('Email task #'+t.id+': set status to '+a[0]+', then refresh the email-tasks widget.');};
+    b.onclick=function(){ask('Email task #'+t.id+': set status to '+a[0]+', then refresh the email-tasks widget.');sent(acts,b);};
     acts.appendChild(b);
    });
    var ni=el('input');ni.type='text';ni.placeholder='Note…';ni.setAttribute('aria-label','Note for #'+t.id);ni.style.flex='1 1 160px';
    var nb=el('button',null,'Add note');
-   nb.onclick=function(){var n=ni.value.trim();if(n){ask('Email task #'+t.id+': add note: '+n.slice(0,3000)+' — then refresh the email-tasks widget.');ni.value='';}};
+   nb.onclick=function(){var n=ni.value.trim();if(n){ask('Email task #'+t.id+': add note: '+n.slice(0,3000)+' — then refresh the email-tasks widget.');ni.value='';sent(acts,nb);}};
    acts.appendChild(ni);acts.appendChild(nb);
    card.appendChild(acts);
    function tog(){var o=card.classList.toggle('open');h.setAttribute('aria-expanded',o?'true':'false');}
